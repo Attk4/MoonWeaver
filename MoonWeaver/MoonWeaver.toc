@@ -1,0 +1,8 @@
+## Interface: 16001
+## Title: MoonWeaver
+## Notes: Mooncloth cooldown reminders and moonwell waypoints for WoW Forever.
+## Author: MoonWeaver
+## Version: 1.0.0
+## SavedVariablesPerCharacter: MoonWeaverDB
+
+MoonWeaver.lua

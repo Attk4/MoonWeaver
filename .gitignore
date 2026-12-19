@@ -1,0 +1,4 @@
+# Generated release archives and Python caches
+MoonWeaver-*.zip
+__pycache__/
+*.py[cod]
