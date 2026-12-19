@@ -8,4 +8,5 @@ ignore:
   - .gitignore
   - tests
   - scripts
+  - assets
   - RELEASE_NOTES.md
