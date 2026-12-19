@@ -1,4 +1,4 @@
-# MoonWeaver Forever 1.0.0
+# MoonWeaver Forever 1.0.1
 
 Mooncloth cooldown reminders and moonwell waypoints for World of Warcraft: Forever.
 

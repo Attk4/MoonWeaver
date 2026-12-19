@@ -2,7 +2,9 @@
 ## Title: MoonWeaver Forever
 ## Notes: Mooncloth cooldown reminders and moonwell waypoints for WoW Forever.
 ## Author: MoonWeaver Forever
-## Version: 1.0.0
+## Version: 1.0.1
+## X-Curse-Project-ID: 1887613
+## X-Wago-ID: 96d5qnKO
 ## SavedVariablesPerCharacter: MoonWeaverDB
 
 MoonWeaverForever.lua
