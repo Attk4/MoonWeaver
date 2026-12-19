@@ -1,6 +1,6 @@
 # MoonWeaver Forever
 
-<img src="https://raw.githubusercontent.com/Attk4/MoonWeaver/main/assets/moonweaver-logo.png" alt="MoonWeaver Forever logo" width="256">
+<img src="https://raw.githubusercontent.com/Attk4/MoonWeaver-Forever/main/assets/moonweaver-logo.png" alt="MoonWeaver Forever logo" width="256">
 
 A small Mooncloth reminder and moonwell waypoint addon for World of Warcraft: Forever (interface 16001). No dependencies.
 
