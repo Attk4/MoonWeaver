@@ -1,4 +1,5 @@
 from pathlib import Path
+from struct import unpack
 from lupa import LuaRuntime
 
 SOURCE = (Path(__file__).resolve().parents[1] / "MoonWeaverForever" / "MoonWeaverForever.lua").read_text(encoding="utf-8")
@@ -47,6 +48,11 @@ def setup(saved=None, initial_felcloth=0):
     return lua
 
 def run():
+    addon = Path(__file__).resolve().parents[1] / "MoonWeaverForever"
+    toc = (addon / "MoonWeaverForever.toc").read_text(encoding="utf-8-sig")
+    assert "## IconTexture: Interface\\AddOns\\MoonWeaverForever\\Icon.png" in toc
+    icon = (addon / "Icon.png").read_bytes()
+    assert icon[:8] == b"\x89PNG\r\n\x1a\n" and unpack(">II", icon[16:24]) == (256, 256)
     a=setup()
     a.execute('SlashCmdList.MOONWEAVER("")')
     assert 'MoonWeaver Forever loaded.' in a.globals().messages[1]

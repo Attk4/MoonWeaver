@@ -13,7 +13,7 @@ if (root / "LICENSE").read_bytes() != (addon / "LICENSE").read_bytes():
     raise SystemExit("Addon and repository licenses differ")
 if (root / "README.md").read_bytes() != (addon / "README.md").read_bytes():
     raise SystemExit("Addon and repository READMEs differ")
-files = ("MoonWeaverForever.toc", "MoonWeaverForever.lua", "README.md", "LICENSE")
+files = ("MoonWeaverForever.toc", "MoonWeaverForever.lua", "Icon.png", "README.md", "LICENSE")
 archive = root / f"MoonWeaverForever-{match.group(1)}.zip"
 with ZipFile(archive, "w", ZIP_DEFLATED) as z:
     for name in files:

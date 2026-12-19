@@ -1,8 +1,9 @@
 ## Interface: 16001
 ## Title: MoonWeaver Forever
+## IconTexture: Interface\AddOns\MoonWeaverForever\Icon.png
 ## Notes: Mooncloth cooldown reminders and moonwell waypoints for WoW Forever.
 ## Author: MoonWeaver Forever
-## Version: 1.0.1
+## Version: 1.0.2
 ## X-Curse-Project-ID: 1887613
 ## X-Wago-ID: 96d5qnKO
 ## SavedVariablesPerCharacter: MoonWeaverDB

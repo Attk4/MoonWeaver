@@ -1,6 +1,6 @@
-# MoonWeaver Forever 1.0.1
+# MoonWeaver Forever 1.0.2
 
-Mooncloth cooldown reminders and moonwell waypoints for World of Warcraft: Forever.
+Adds the MoonWeaver Forever logo to the in-game AddOn list.
 
 - Alerts when the Mooncloth cooldown is ready and warns about missing Felcloth during the final hour.
 - Click the draggable reminder to set a waypoint to a listed nearby moonwell.

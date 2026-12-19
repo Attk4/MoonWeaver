@@ -24,7 +24,7 @@ jobs:
       - name: Verify addon archive
         shell: bash
         run: |
-          python3 -c 'from pathlib import Path; from zipfile import ZipFile; zips=list(Path(".release").glob("*.zip")); assert len(zips)==1, zips; z=ZipFile(zips[0]); n=set(z.namelist()); required={"MoonWeaverForever/MoonWeaverForever.toc", "MoonWeaverForever/MoonWeaverForever.lua", "MoonWeaverForever/LICENSE", "MoonWeaverForever/README.md"}; assert required <= n, n; assert all(x.startswith("MoonWeaverForever/") for x in n), n; assert z.testzip() is None; toc=z.read("MoonWeaverForever/MoonWeaverForever.toc").decode("utf-8-sig"); assert "## Interface: 16001" in toc; print("Verified", zips[0], sorted(n))'
+          python3 -c 'from pathlib import Path; from zipfile import ZipFile; zips=list(Path(".release").glob("*.zip")); assert len(zips)==1, zips; z=ZipFile(zips[0]); n=set(z.namelist()); required={"MoonWeaverForever/MoonWeaverForever.toc", "MoonWeaverForever/MoonWeaverForever.lua", "MoonWeaverForever/Icon.png", "MoonWeaverForever/LICENSE", "MoonWeaverForever/README.md"}; assert required <= n, n; assert all(x.startswith("MoonWeaverForever/") for x in n), n; assert z.testzip() is None; toc=z.read("MoonWeaverForever/MoonWeaverForever.toc").decode("utf-8-sig"); assert "## Interface: 16001" in toc; print("Verified", zips[0], sorted(n))'
   publish:
     if: startsWith(github.ref, 'refs/tags/v') && github.event_name == 'push'
     needs: verify
