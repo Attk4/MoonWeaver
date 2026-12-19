@@ -25,7 +25,7 @@ local wells = {
     { 1444, .896, .463, "Feralas Thalanaar" },
 }
 local frame = CreateFrame("Frame")
-local button = CreateFrame("Button", "MoonWeaverButton", UIParent, "BackdropTemplate")
+local button = CreateFrame("Button", "MoonWeaverForeverButton", UIParent, "BackdropTemplate")
 button:SetSize(190, 44)
 button:SetPoint("CENTER", UIParent, "CENTER", 0, -180)
 button:SetMovable(true)
@@ -175,7 +175,7 @@ frame:RegisterEvent("TRADE_SKILL_DATA_SOURCE_CHANGED")
 frame:RegisterEvent("UNIT_SPELLCAST_SUCCEEDED")
 frame:SetScript("OnEvent", function(_, event, ...)
     if event == "ADDON_LOADED" then
-        if ... ~= "MoonWeaver" then return end
+        if ... ~= "MoonWeaverForever" then return end
         MoonWeaverDB = MoonWeaverDB or {}
         if not MoonWeaverDB.setupMessageShown then
             say("MoonWeaver Forever loaded. Open Tailoring to start tracking Mooncloth. Type /mw for help.")

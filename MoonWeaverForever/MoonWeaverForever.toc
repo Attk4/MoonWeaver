@@ -5,4 +5,4 @@
 ## Version: 1.0.0
 ## SavedVariablesPerCharacter: MoonWeaverDB
 
-MoonWeaver.lua
+MoonWeaverForever.lua

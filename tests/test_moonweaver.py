@@ -1,7 +1,7 @@
 from pathlib import Path
 from lupa import LuaRuntime
 
-SOURCE = (Path(__file__).resolve().parents[1] / "MoonWeaver" / "MoonWeaver.lua").read_text(encoding="utf-8")
+SOURCE = (Path(__file__).resolve().parents[1] / "MoonWeaverForever" / "MoonWeaverForever.lua").read_text(encoding="utf-8")
 MOCK = r'''
 now=1000000; messages={}; timers={}; frames={}; felcloth=0; cooldown=nil; learned=true; recipeIDs={18560}; linked=false; guild=false; changing=false
 function time() return now end
@@ -43,7 +43,7 @@ def setup(saved=None, initial_felcloth=0):
     if saved is not None:
         lua.execute('MoonWeaverDB=' + saved)
     lua.execute(SOURCE)
-    lua.execute('fire("ADDON_LOADED","MoonWeaver"); flush()')
+    lua.execute('fire("ADDON_LOADED","MoonWeaverForever"); flush()')
     return lua
 
 def run():
@@ -52,15 +52,15 @@ def run():
     assert 'MoonWeaver Forever loaded.' in a.globals().messages[1]
     assert 'Open Tailoring' in a.globals().messages[2]
     assert a.globals().MoonWeaverDB.setupMessageShown
-    assert not a.globals().MoonWeaverButton.shown
+    assert not a.globals().MoonWeaverForeverButton.shown
     a.execute('cooldown=7200; fire("TRADE_SKILL_SHOW"); flush()')
     assert a.globals().MoonWeaverDB.readyAt == 1007200
     a.execute('tick(3600)')
     assert any('get 2 more' in msg for _,msg in a.globals().messages.items())
     n=len(a.globals().messages); a.execute('tick(5)'); assert len(a.globals().messages)==n
-    a.execute('tick(3595)'); assert a.globals().MoonWeaverButton.shown
+    a.execute('tick(3595)'); assert a.globals().MoonWeaverForeverButton.shown
     a.execute('fire("UNIT_SPELLCAST_SUCCEEDED","player","cast",18560)')
-    assert not a.globals().MoonWeaverButton.shown
+    assert not a.globals().MoonWeaverForeverButton.shown
     assert a.globals().MoonWeaverDB.readyAt == a.globals().now + 342000
     a.execute('cooldown=nil; flush()')
     assert a.globals().MoonWeaverDB.readyAt == a.globals().now + 342000
@@ -88,7 +88,7 @@ def run():
     f=setup('{known=true,readyAt=1006000}'); f.execute('changing=true; cooldown=500; fire("TRADE_SKILL_SHOW"); flush()')
     assert f.globals().MoonWeaverDB.readyAt == 1006000
     f.execute('changing=false; fire("TRADE_SKILL_DATA_SOURCE_CHANGED"); flush()'); assert f.globals().MoonWeaverDB.readyAt == 1000500
-    g=setup(); g.execute('cooldown=nil; fire("TRADE_SKILL_SHOW"); flush()'); assert g.globals().MoonWeaverButton.shown
+    g=setup(); g.execute('cooldown=nil; fire("TRADE_SKILL_SHOW"); flush()'); assert g.globals().MoonWeaverForeverButton.shown
     j=setup(); j.execute('issecretvalue=function() return true end; fire("UNIT_SPELLCAST_SUCCEEDED","player","cast",18560)')
     assert j.globals().MoonWeaverDB.known is None
     k=setup(); k.execute('C_Map.CanSetUserWaypointOnMap=function(id) return id ~= 1440 end; SlashCmdList.MOONWEAVER("well")')
@@ -97,9 +97,9 @@ def run():
     t.execute('SlashCmdList.MOONWEAVER("test")')
     assert t.globals().MoonWeaverDB.readyAt == 1010000
     assert any('TEST:' in msg and 'get 2 more' in msg for _,msg in t.globals().messages.items())
-    t.execute('tick(15)'); assert t.globals().MoonWeaverButton.shown
+    t.execute('tick(15)'); assert t.globals().MoonWeaverForeverButton.shown
     assert any('TEST: Mooncloth cooldown ready' in msg for _,msg in t.globals().messages.items())
-    t.execute('tick(10)'); assert not t.globals().MoonWeaverButton.shown
+    t.execute('tick(10)'); assert not t.globals().MoonWeaverForeverButton.shown
     assert t.globals().MoonWeaverDB.readyAt == 1010000
     u=setup('{known=true,readyAt=1010000}'); u.execute('SlashCmdList.MOONWEAVER("test"); fire("UNIT_SPELLCAST_SUCCEEDED","player","cast",18560)')
     assert u.globals().MoonWeaverDB.readyAt == u.globals().now + 342000

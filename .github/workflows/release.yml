@@ -24,7 +24,7 @@ jobs:
       - name: Verify addon archive
         shell: bash
         run: |
-          python3 -c 'from pathlib import Path; from zipfile import ZipFile; zips=list(Path(".release").glob("*.zip")); assert len(zips)==1, zips; z=ZipFile(zips[0]); n=set(z.namelist()); required={"MoonWeaver/MoonWeaver.toc", "MoonWeaver/MoonWeaver.lua", "MoonWeaver/LICENSE", "MoonWeaver/README.md"}; assert required <= n, n; assert all(x.startswith("MoonWeaver/") for x in n), n; assert z.testzip() is None; toc=z.read("MoonWeaver/MoonWeaver.toc").decode("utf-8-sig"); assert "## Interface: 16001" in toc; print("Verified", zips[0], sorted(n))'
+          python3 -c 'from pathlib import Path; from zipfile import ZipFile; zips=list(Path(".release").glob("*.zip")); assert len(zips)==1, zips; z=ZipFile(zips[0]); n=set(z.namelist()); required={"MoonWeaverForever/MoonWeaverForever.toc", "MoonWeaverForever/MoonWeaverForever.lua", "MoonWeaverForever/LICENSE", "MoonWeaverForever/README.md"}; assert required <= n, n; assert all(x.startswith("MoonWeaverForever/") for x in n), n; assert z.testzip() is None; toc=z.read("MoonWeaverForever/MoonWeaverForever.toc").decode("utf-8-sig"); assert "## Interface: 16001" in toc; print("Verified", zips[0], sorted(n))'
   publish:
     if: startsWith(github.ref, 'refs/tags/v') && github.event_name == 'push'
     needs: verify
@@ -47,7 +47,7 @@ jobs:
           [[ "$CURSE_ID" =~ ^[0-9]+$ ]] || { echo "Missing or invalid CURSE_PROJECT_ID variable"; exit 1; }
           [[ "$WAGO_ID" =~ ^[A-Za-z0-9]+$ ]] || { echo "Missing or invalid WAGO_PROJECT_ID variable"; exit 1; }
           [[ -n "$CF_TOKEN" && -n "$WAGO_TOKEN" ]] || { echo "Configure both publishing token secrets"; exit 1; }
-          toc_version=$(sed -n 's/^## Version: *//p' MoonWeaver/MoonWeaver.toc | tr -d '\r')
+          toc_version=$(sed -n 's/^## Version: *//p' MoonWeaverForever/MoonWeaverForever.toc | tr -d '\r')
           [[ "${GITHUB_REF_NAME}" == "v${toc_version}" ]] || { echo "Tag must match TOC version"; exit 1; }
           echo "args=-p $CURSE_ID -a $WAGO_ID" >> "$GITHUB_OUTPUT"
       - name: Publish with BigWigs packager
