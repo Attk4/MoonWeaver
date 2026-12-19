@@ -43,7 +43,7 @@ local felclothWarned = false
 local tradeSkillOpen = false
 local recentCraftUntil = 0
 local testState
-local function say(message) print("|cffc3a6ffMoonWeaver:|r " .. message) end
+local function say(message) print("|cffc3a6ffMoonWeaver Forever:|r " .. message) end
 local function remaining()
     if testState then return math.max(0, testState.readyAt - time()) end
     return math.max(0, (MoonWeaverDB.readyAt or 0) - time())
@@ -161,7 +161,7 @@ button:SetScript("OnDragStop", function(self)
 end)
 button:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-    GameTooltip:AddLine("MoonWeaver")
+    GameTooltip:AddLine("MoonWeaver Forever")
     GameTooltip:AddLine(status(), 1, 1, 1, true)
     GameTooltip:AddLine("Click to set a waypoint; drag to move.", .75, .7, 1, true)
     GameTooltip:Show()
@@ -178,7 +178,7 @@ frame:SetScript("OnEvent", function(_, event, ...)
         if ... ~= "MoonWeaver" then return end
         MoonWeaverDB = MoonWeaverDB or {}
         if not MoonWeaverDB.setupMessageShown then
-            say("MoonWeaver loaded. Open Tailoring to start tracking Mooncloth. Type /mw for help.")
+            say("MoonWeaver Forever loaded. Open Tailoring to start tracking Mooncloth. Type /mw for help.")
             MoonWeaverDB.setupMessageShown = true
         end
         if MoonWeaverDB.provisional then

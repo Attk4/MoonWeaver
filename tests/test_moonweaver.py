@@ -49,7 +49,7 @@ def setup(saved=None, initial_felcloth=0):
 def run():
     a=setup()
     a.execute('SlashCmdList.MOONWEAVER("")')
-    assert 'MoonWeaver loaded.' in a.globals().messages[1]
+    assert 'MoonWeaver Forever loaded.' in a.globals().messages[1]
     assert 'Open Tailoring' in a.globals().messages[2]
     assert a.globals().MoonWeaverDB.setupMessageShown
     assert not a.globals().MoonWeaverButton.shown
@@ -104,7 +104,7 @@ def run():
     u=setup('{known=true,readyAt=1010000}'); u.execute('SlashCmdList.MOONWEAVER("test"); fire("UNIT_SPELLCAST_SUCCEEDED","player","cast",18560)')
     assert u.globals().MoonWeaverDB.readyAt == u.globals().now + 342000
     returning=setup('{setupMessageShown=true,known=true,readyAt=1010000}')
-    assert not any('MoonWeaver loaded.' in msg for _,msg in returning.globals().messages.items())
+    assert not any('MoonWeaver Forever loaded.' in msg for _,msg in returning.globals().messages.items())
     assert returning.globals().MoonWeaverDB.readyAt == 1010000
     d=setup('{known=true,readyAt=0,provisional=true}'); assert d.globals().MoonWeaverDB.known is None
     print('MoonWeaver: all behavioral tests passed')
