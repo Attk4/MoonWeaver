@@ -1,0 +1,11 @@
+package-as: MoonWeaver
+
+move-folders:
+  MoonWeaver/MoonWeaver: MoonWeaver
+
+ignore:
+  - .github
+  - .gitignore
+  - tests
+  - scripts
+  - RELEASE_NOTES.md

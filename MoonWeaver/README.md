@@ -27,3 +27,7 @@ Automated tests using simulated WoW APIs cover cooldown tracking, reminders, lin
 ## License
 
 MoonWeaver is released under the [MIT License](LICENSE).
+
+## Publishing
+
+The GitHub Actions workflow uses the BigWigs packager. Run it manually to check packaging without uploading. A pushed `v` version tag first verifies the archive, then publishes to CurseForge, Wago and GitHub. Set repository variables `CURSE_PROJECT_ID` and `WAGO_PROJECT_ID`, and repository secrets `CF_API_TOKEN` and `WAGO_API_TOKEN`, after creating the projects. The tag must match the version in the TOC. Publishing stops if either project's configuration is missing.
