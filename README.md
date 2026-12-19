@@ -23,3 +23,7 @@ Nearest means straight-line distance among the listed locations on your current 
 ## Validation
 
 Automated tests using simulated WoW APIs cover cooldown tracking, reminders, linked profession windows, waypoint selection, and migration from the experimental version. These tests cannot establish actual client behavior. In-game verification is still needed for the ready transition, the one-hour warning, and waypoint placement in multiple zones.
+
+## License
+
+MoonWeaver is released under the [MIT License](LICENSE).
